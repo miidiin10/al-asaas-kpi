@@ -15,7 +15,7 @@
 
       <div class="mb-6">
         <label class="block text-sm font-medium text-gray-700 mb-2">Upload Photo (JPG/PNG, Max 10MB)</label>
-        <div class="border-2 border-dashed border-yellow-500 rounded-lg p-8 text-center cursor-pointer hover:bg-yellow-50" @click="$refs.fileInput.click()">
+        <div class="border-2 border-dashed border-yellow-500 rounded-lg p-8 text-center cursor-pointer hover:bg-yellow-50" @click="($refs.fileInput as HTMLInputElement).click()">
           <p class="text-gray-500">{{ fileName || 'Click to upload or drag and drop' }}</p>
           <input ref="fileInput" type="file" accept="image/jpeg, image/png" class="hidden" @change="handleFileSelect" />
         </div>

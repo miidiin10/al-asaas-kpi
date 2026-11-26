@@ -52,12 +52,12 @@ const message = ref('')
 const messageType = ref('success')
 
 const observationCriteria = ref([
-  { id: 1, name_en: 'Professionalism & Work Ethics', name_ar: 'الاحترافية وأخلاقيات العمل', selectedScore: null, comments: '' },
-  { id: 4, name_en: 'Classroom Management & Pupil Engagement', name_ar: 'إدارة الفصل ومشاركة التلاميذ', selectedScore: null, comments: '' },
-  { id: 5, name_en: 'Assessment, Marking & Feedback', name_ar: 'التقييم والتصحيح والملاحظات', selectedScore: null, comments: '' },
-  { id: 6, name_en: 'Pupil Progress & Intervention', name_ar: 'تقدم التلاميذ والتدخل', selectedScore: null, comments: '' },
-  { id: 7, name_en: 'Communication & Teamwork', name_ar: 'التواصل والعمل الجماعي', selectedScore: null, comments: '' },
-  { id: 8, name_en: 'Islamic Character, Safeguarding & School Values', name_ar: 'الخلق الإسلامي والقيم المدرسية', selectedScore: null, comments: '' },
+  { id: 1, name_en: 'Professionalism & Work Ethics', name_ar: 'الاحترافية وأخلاقيات العمل', selectedScore: null as number | null, comments: '' },
+  { id: 4, name_en: 'Classroom Management & Pupil Engagement', name_ar: 'إدارة الفصل ومشاركة التلاميذ', selectedScore: null as number | null, comments: '' },
+  { id: 5, name_en: 'Assessment, Marking & Feedback', name_ar: 'التقييم والتصحيح والملاحظات', selectedScore: null as number | null, comments: '' },
+  { id: 6, name_en: 'Pupil Progress & Intervention', name_ar: 'تقدم التلاميذ والتدخل', selectedScore: null as number | null, comments: '' },
+  { id: 7, name_en: 'Communication & Teamwork', name_ar: 'التواصل والعمل الجماعي', selectedScore: null as number | null, comments: '' },
+  { id: 8, name_en: 'Islamic Character, Safeguarding & School Values', name_ar: 'الخلق الإسلامي والقيم المدرسية', selectedScore: null as number | null, comments: '' },
 ])
 
 onMounted(async () => {
