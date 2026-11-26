@@ -41,9 +41,8 @@
       </div>
     </nav>
 
-    <!-- Main Content Area (Also updated to always show the selected view) -->
+    <!-- Main Content Area -->
     <main class="max-w-7xl mx-auto p-4">
-      <!-- We use a simple switch now so you can see all pages -->
       <div v-if="currentView === 'dashboard'">
         <!-- Show Admin dashboard for admins, Teacher dashboard for everyone else for now -->
         <AdminDashboard v-if="userRole === 'evaluator' || userRole === 'super_admin'" />
@@ -54,3 +53,48 @@
     </main>
   </div>
 </template>
+
+<script setup lang="ts">
+import { ref, onMounted } from 'vue'
+import { supabase } from './lib/supabase'
+import Login from './components/Login.vue'
+import TeacherDashboard from './components/TeacherDashboard.vue'
+import UploadNotes from './components/UploadNotes.vue'
+import EvaluateTeacher from './components/EvaluateTeacher.vue'
+import AdminDashboard from './components/AdminDashboard.vue'
+
+const user = ref<any>(null)
+const userRole = ref('')
+const currentView = ref('dashboard')
+
+onMounted(async () => {
+  const { data: { session } } = await supabase.auth.getSession()
+  if (session?.user) {
+    user.value = session.user
+    await fetchUserRole(session.user.id)
+  }
+})
+
+const handleLoginSuccess = async (loggedInUser: any) => {
+  user.value = loggedInUser
+  currentView.value = 'dashboard'
+  await fetchUserRole(loggedInUser.id)
+}
+
+const fetchUserRole = async (userId: string) => {
+  const { data } = await supabase
+    .from('profiles')
+    .select('role')
+    .eq('id', userId)
+    .single()
+    
+  if (data) userRole.value = data.role
+}
+
+const handleLogout = async () => {
+  await supabase.auth.signOut()
+  user.value = null
+  userRole.value = ''
+  currentView.value = 'dashboard'
+}
+</script>
